@@ -30,6 +30,14 @@ bigdata-collection-labs-112404260101/
 │   ├── data/
 │   │   └── houseinfo.csv        # 采集到的 498 条房源（8 字段，utf-8-sig）
 │   └── images/                  # 9 张证据截图（选择器 / 解析 / 分页 / CSV / 入库 / MySQL 终端）
+├── lab03/                      # 实验三：QQ邮箱采集（Selenium版）
+│   ├── qqmail_lab03.ipynb      # 完整代码（在课程 JupyterLab 容器内真实执行）
+│   ├── REPORT.md               # 实验报告
+│   ├── data/                   # 三份【脱敏】公开 CSV（原始邮件只保留在本机，不上传）
+│   │   ├── mail_basic_public.csv    # 10 行 4 列
+│   │   ├── mail_pages_public.csv    # 49 行 5 列
+│   │   └── mail_details_public.csv  # 49 行 7 列
+│   └── images/                 # 12 张证据截图（环境 / 登录 / 选择器 / 解析 / CSV / 滚动 / 去重 / 正文）
 └── archive/
     └── 实验二-首次尝试/          # 实验二早期版本（字段只抓到 title），仅作留档
 ```
@@ -50,6 +58,17 @@ Company : 静态 HTML article.company-card     → 3 页共 60 条，唯一 comp
 CSV     : data/houseinfo.csv，498 行数据，8 字段无空值、无重复
 入库    : smartpark_lab.houseinfo  1093 → 1591（本次新增 498），同批数据重跑新增 0
 一致性  : 全表按 8 字段 DISTINCT = 1591，与总行数相同，无重复房源
+```
+
+## Lab 3 结果速览
+
+```text
+工具    : Selenium 4.27.1 + Chromium 151.0.7922.34（课程 Docker 可视化环境）
+阶段1   : 扫码 + 独立密码登录，等「收件箱」可点击即继续（最长 600 秒）
+阶段2   : 采集 10 封，CSV 10 行 4 列（发件人 / 邮箱 / 主题 / 时间）
+阶段3   : 滚动 3 批 25+20+4 = 49 封，唯一 ID 49、重复 0；重放已采集 ID → 新增 0、CSV 字节不变
+阶段4   : 49 封正文全部非空（试采 3 封：490 / 933 / 392 字符），重复 ID 0
+脱敏    : 公开 CSV 中发件人、邮箱、正文（邮箱 / 验证码 / 账号 / 用户名）均已替换
 ```
 
 ## 环境
